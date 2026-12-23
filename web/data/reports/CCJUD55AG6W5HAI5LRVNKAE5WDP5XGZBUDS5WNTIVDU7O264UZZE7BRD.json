@@ -1,0 +1,80 @@
+{
+  "schema": "sourceproof.receipt/v1",
+  "tool": "sourceproof",
+  "tool_version": "0.1.0",
+  "generated_at": "2026-12-23T16:10:08.988Z",
+  "network": "testnet",
+  "rpc_url": "https://soroban-testnet.stellar.org",
+  "contract_id": "CCJUD55AG6W5HAI5LRVNKAE5WDP5XGZBUDS5WNTIVDU7O264UZZE7BRD",
+  "status": "metadata_missing",
+  "onchain_wasm_sha256": "4b95bbf9caec2c6e00c786f53c5f392c2fcdb8435ac0a862ab5e0645eb65824c",
+  "onchain_wasm_size": 34199,
+  "rebuilt_wasm_sha256": null,
+  "rebuilt_wasm_size": null,
+  "byte_identical": null,
+  "first_diff_offset": null,
+  "metadata": {
+    "entries": [
+      {
+        "key": "rsver",
+        "val": "1.83.0"
+      },
+      {
+        "key": "rssdkver",
+        "val": "20.2.0#6e198b79a51c48ccc8f22b02dcc4046d8cb7a887"
+      }
+    ],
+    "bldopt": [],
+    "bldarg": [],
+    "rsver": "1.83.0",
+    "rssdkver": "20.2.0#6e198b79a51c48ccc8f22b02dcc4046d8cb7a887",
+    "warnings": [
+      "SEP-58 source_sha256 is missing",
+      "SEP-58 bldimg is not recorded; rebuild relies on matching the local toolchain to rsver/cliver",
+      "SEP-58 bldopt has no --locked; dependency resolution could drift between rebuilds"
+    ]
+  },
+  "source": {
+    "uri": null,
+    "archive_sha256": null,
+    "expected_sha256": null,
+    "hash_match": null,
+    "bytes": null
+  },
+  "rebuild": {
+    "method": "skipped",
+    "command": null,
+    "exit_code": null,
+    "duration_ms": null,
+    "environment": {
+      "stellar_version": null,
+      "rustc_version": null,
+      "expected_cliver": null,
+      "expected_rsver": "1.83.0",
+      "environment_match": null
+    },
+    "stdout_tail": null,
+    "stderr_tail": null
+  },
+  "build_attestation": {
+    "repo": null,
+    "status": "skipped",
+    "detail": "not checked"
+  },
+  "checks": [
+    {
+      "id": "wasm_fetch",
+      "title": "Fetch on-chain Wasm from Stellar RPC",
+      "status": "pass",
+      "detail": "sha256 4b95bbf9caec2c6e00c786f53c5f392c2fcdb8435ac0a862ab5e0645eb65824c · 34199 bytes"
+    },
+    {
+      "id": "sep58_metadata",
+      "title": "Parse SEP-58 build metadata (contractmetav0)",
+      "status": "fail",
+      "detail": "metadata present (rsver, rssdkver) but SEP-58 source_sha256 is missing"
+    }
+  ],
+  "receipt_sha256": "8da277e1a5e8b492f1b4354dfc0700a9ed5ba547a62bbe7a14829dfb282b7ba9",
+  "execution_command": "npx sourceproof verify CCJUD55AG6W5HAI5LRVNKAE5WDP5XGZBUDS5WNTIVDU7O264UZZE7BRD --network testnet"
+}

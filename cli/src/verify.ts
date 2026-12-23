@@ -642,8 +642,9 @@ async function checkBuildAttestation(
         };
       }
     } else if (res.status === 404) {
-      // GitHub returns 404 from the attestations endpoint when the repository
-      // exists but has no attestation for this subject; tell the two apart.
+      // GitHub answers "not found" from the attestations endpoint when the
+      // repository exists but has no attestation for this subject; tell the
+      // two apart (public repo with no attestation vs. repo not reachable).
       let repoReachable = false;
       try {
         const rr = await fetch(`https://api.github.com/repos/${repo.owner}/${repo.repo}`, {
@@ -657,7 +658,7 @@ async function checkBuildAttestation(
         ? {
             repo: meta.source_repo ?? null,
             status: "not_found",
-            detail: `repository ${repo.owner}/${repo.repo} is public, but no GitHub build attestation is published for sha256:${onchain.wasmHash} (attestations endpoint returned HTTP 404). SEP-55 is optional when a rebuild passes.`,
+            detail: `repository ${repo.owner}/${repo.repo} is public; no SEP-55 GitHub build attestation is published for sha256:${onchain.wasmHash}. SEP-55 is optional when a rebuild passes.`,
           }
         : {
             repo: meta.source_repo ?? null,

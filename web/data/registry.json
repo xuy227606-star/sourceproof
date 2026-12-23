@@ -9,12 +9,26 @@
     {
       "name": "Verification Registry",
       "contract_id": "CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H",
-      "description": "SourceProof's on-chain registry of source-verification attestations. Self-attested: its own Wasm was rebuilt from the archived source in a clean directory and matched byte-for-byte (attestation #1)."
+      "description": "SourceProof's on-chain registry of source-verification attestations. Self-attested: its own Wasm was rebuilt from the archived source in a clean directory and matched byte-for-byte (attestations #1, #3, #5; latest #5)."
     },
     {
       "name": "Sample Counter (showcase)",
       "contract_id": "CCDCZFAMPOLZYIR3EIQRCLDBPNBQC2223VDWUZJN2ED3SY5MYWNRLNQF",
-      "description": "A tiny showcase contract (count / increment / reset / version) built through the full SEP-58 pipeline: source archive → metadata-embedded Wasm → deployed → rebuilt from source byte-for-byte (attestation #2)."
+      "description": "A tiny showcase contract (count / increment / reset / version) built through the full SEP-58 pipeline: source archive → metadata-embedded Wasm → deployed → rebuilt from source byte-for-byte (attestations #2, #4, #6; latest #6)."
+    }
+  ],
+  "external_contracts": [
+    {
+      "name": "Blend · testnet-v2-pool",
+      "contract_id": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+      "status": "metadata_missing",
+      "description": "Blend Capital's lending pool on Stellar testnet (listed in the Stellar Registry as blend / testnet-v2-pool). Its Wasm carries rsver, rssdkver and source_repo (github:blend-capital/blend-contracts-v2) but no SEP-58 source_sha256 — so sourceproof verify stops at step 2 with metadata_missing (exit 2). Nothing was modified: this is the exact honest output."
+    },
+    {
+      "name": "Soroswap · router",
+      "contract_id": "CCJUD55AG6W5HAI5LRVNKAE5WDP5XGZBUDS5WNTIVDU7O264UZZE7BRD",
+      "status": "metadata_missing",
+      "description": "Soroswap's DEX router on Stellar testnet (listed in the Stellar Registry as soroswap / router). Its Wasm carries only rsver and rssdkver, with no source_sha256 / source_uri / bldimg — so sourceproof verify reports metadata_missing (exit 2) and no rebuild is possible."
     }
   ]
 }

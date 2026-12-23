@@ -149,6 +149,24 @@ async function renderHome() {
     )
     .join("");
 
+  const externals = cfg.external_contracts || [];
+  const externalChips = externals
+    .map(
+      (c) =>
+        `<a class="chip chip-external" href="#/c/${esc(c.contract_id)}" title="${esc(c.description || "")}">${esc(c.name)} · ${esc(shortId(c.contract_id))}<span class="chip-tag">${esc(c.status || "metadata_missing")}</span></a>`,
+    )
+    .join("");
+  const externalCards = externals
+    .map(
+      (c) => `<a class="card ext-card" href="#/c/${esc(c.contract_id)}">
+        <div class="ext-card-head"><h3>${esc(c.name)}</h3><span class="badge warn">${esc(c.status || "metadata_missing")}</span></div>
+        <p>${esc(c.description || "")}</p>
+        <div class="ext-meta"><span class="mono">${esc(c.contract_id)}</span></div>
+        <div class="ext-meta"><span class="badge neutral">run the CLI report →</span></div>
+      </a>`,
+    )
+    .join("");
+
   const rows = recent.length
     ? recent
         .slice(0, 12)
@@ -185,8 +203,12 @@ async function renderHome() {
         <button class="btn" type="submit">Verify contract</button>
       </form>
       <div class="sample-chips">
-        <span>Try:</span>
+        <span>Try verified:</span>
         ${samples || `<span class="chip">contracts appear here after deployment</span>`}
+      </div>
+      <div class="sample-chips external-chips">
+        <span>External contracts tested:</span>
+        ${externalChips}
       </div>
 
       <div class="stats">
@@ -211,6 +233,21 @@ async function renderHome() {
       <div class="list">
         <div class="list-row header"><span>Contract</span><span>Wasm SHA-256</span><span>Method</span><span>Date</span><span>Status</span></div>
         ${rows}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="external">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="sec">External contracts tested — the real-world contrast</h2>
+          <p class="sec-sub">Two well-known contracts already deployed on Stellar testnet (from the Stellar Registry), run through the same <code>sourceproof verify</code> CLI untouched. Both embed partial build metadata but no SEP-58 <code>source_sha256</code>, so neither can be rebuilt from a content-addressed source archive: <code>metadata_missing</code> (exit 2).</p>
+        </div>
+        <span class="badge warn">external · not built by SourceProof</span>
+      </div>
+      <div class="grid cols-2">
+        ${externalCards || `<div class="empty">No external contracts recorded.</div>`}
       </div>
     </div>
   </section>
@@ -283,6 +320,13 @@ function highlightDiff(a, b, diffAt) {
 function statusOf(d) {
   const { latest, wasm, receipt } = d;
   if (!latest) {
+    if (receipt && receipt.status === "metadata_missing") {
+      return {
+        cls: "warn",
+        label: "metadata_missing · not verifiable",
+        note: "The on-chain Wasm has no SEP-58 source_sha256, so there is no content-addressed source archive to rebuild from. SourceProof reports this honestly (CLI exit 2) instead of showing a badge.",
+      };
+    }
     return { cls: "neutral", label: "Not attested", note: "No verification attestation has been recorded for this contract yet." };
   }
   const wasmMatches = wasm && String(latest.wasm_hash).toLowerCase() === String(wasm.wasmHash).toLowerCase();
@@ -313,12 +357,19 @@ function statusOf(d) {
 function renderChecks(d) {
   const { receipt, latest, wasm, meta } = d;
   if (receipt && Array.isArray(receipt.checks) && receipt.checks.length) {
-    return receipt.checks
+    const html = receipt.checks
       .map(
         (c) =>
           `<div class="check-item"><span class="ico">${CHECK_ICON[c.status] || "•"}</span><div><div class="t">${esc(c.title || c.id)}</div><div class="d">${esc(c.detail)}</div></div></div>`,
       )
       .join("");
+    if (receipt.status === "metadata_missing") {
+      return (
+        html +
+        `<div class="check-item"><span class="ico">ℹ️</span><div><div class="t">Independent rebuild not possible</div><div class="d">SEP-58 source_sha256 is absent from the Wasm, so there is no content-addressed source archive to rebuild. This is typical of contracts already deployed on Stellar testnet.</div></div></div>`
+      );
+    }
+    return html;
   }
   // Derived checklist when no receipt JSON is bundled
   const items = [];
@@ -365,7 +416,11 @@ async function renderContract(cid) {
   const { latest, history, wasm, meta, receipt } = d;
   const st = statusOf(d);
   const known = (cfg.contracts || []).find((c) => c.contract_id === cid);
-  const title = known ? known.name : "Contract report";
+  const ext = (cfg.external_contracts || []).find((c) => c.contract_id === cid);
+  const title = known ? known.name : ext ? ext.name : "Contract report";
+  const externalNote = ext
+    ? `<div class="notice warn" style="margin-top:14px"><strong>External testnet contract — not built by SourceProof.</strong> ${esc(ext.description || "")}</div>`
+    : "";
   const expertUrl = `${cfg.explorer}/contract/${cid}`;
   const cliCmd = `npx sourceproof verify ${cid} --network ${cfg.network}`;
 
@@ -419,7 +474,17 @@ async function renderContract(cid) {
         .join("")
     : `<li style="border-left-color:var(--border)"><div class="what muted">No attestations yet.</div></li>`;
 
-  const rebuildBlock = receipt?.rebuild
+  const buildStatusCls = receipt
+    ? receipt.status === "verified"
+      ? "ok"
+      : receipt.status === "failed"
+        ? "bad"
+        : "warn"
+    : "neutral";
+  const rebuildBlock =
+    receipt && receipt.status === "metadata_missing"
+      ? `<p class="muted">Not rebuilt: verification stopped at step 2 because the Wasm has no SEP-58 source_sha256 (status: metadata_missing, CLI exit 2). The report was left exactly as produced.</p>`
+      : receipt?.rebuild
     ? `<div class="kv">
         <div class="k">method</div><div class="v mono">${esc(receipt.rebuild.method)}</div>
         <div class="k">exit code</div><div class="v mono">${esc(receipt.rebuild.exit_code)}</div>
@@ -436,7 +501,9 @@ async function renderContract(cid) {
       </div>
       <div class="cmd" style="margin-top:14px"><code>${esc((receipt.rebuild.command || []).join(" "))}</code></div>`
     : `<p class="muted">${
-        receipt ? "No rebuild block in the bundled receipt (run with --no-rebuild?)." : "No bundled receipt for this contract — run the CLI command below to produce one."
+        receipt
+          ? "No rebuild block in the bundled receipt (run with --no-rebuild?)."
+          : "No bundled receipt for this contract — run the CLI command below to produce one."
       }</p>`;
 
   app.innerHTML = `
@@ -457,6 +524,7 @@ async function renderContract(cid) {
     </div>
 
     ${state.mode === "snapshot" ? `<div class="notice warn">Offline: showing the bundled snapshot from ${esc(state.snapshot.generated_at)}.</div>` : ""}
+    ${externalNote}
 
     <div class="grid cols-2" style="margin-top:18px">
       <div class="card">
@@ -466,7 +534,9 @@ async function renderContract(cid) {
           <div class="hash-row"><span class="lbl">rebuilt from source</span><span>${
             rebuiltHash
               ? highlightDiff(rebuiltHash, rebuiltHash, null) + `<span class="muted" style="font-family:var(--sans);font-size:.78rem"> · ${esc(receipt.rebuilt_wasm_size ?? "?")} bytes</span>`
-              : `<span class="muted" style="font-family:var(--sans)">not bundled — run the CLI to reproduce</span>`
+              : meta?.source_sha256
+                ? `<span class="muted" style="font-family:var(--sans)">not bundled — run the CLI to reproduce</span>`
+                : `<span class="muted" style="font-family:var(--sans)">not possible — the Wasm has no SEP-58 source_sha256</span>`
           }</span></div>
         </div>
         <div style="margin-top:12px">
@@ -479,7 +549,9 @@ async function renderContract(cid) {
                 ? String(latest.wasm_hash).toLowerCase() === String(onchainHash).toLowerCase()
                   ? `<span class="badge ok">attested hash == on-chain hash</span>`
                   : `<span class="badge bad">attested hash ≠ on-chain hash</span>`
-                : `<span class="badge neutral">no comparison yet</span>`
+                : meta?.source_sha256
+                  ? `<span class="badge neutral">no comparison yet</span>`
+                  : `<span class="badge warn">no SEP-58 source_sha256 · cannot rebuild</span>`
           }
         </div>
       </div>
@@ -503,7 +575,7 @@ async function renderContract(cid) {
     </section>
 
     <section class="block">
-      <div class="section-head"><h2 class="sec">Rebuild proof log</h2>${receipt ? `<span class="badge ok">status: ${esc(receipt.status)}</span>` : `<span class="badge neutral">no bundled receipt</span>`}</div>
+      <div class="section-head"><h2 class="sec">Rebuild proof log</h2>${receipt ? `<span class="badge ${buildStatusCls}">status: ${esc(receipt.status)}</span>` : `<span class="badge neutral">no bundled receipt</span>`}</div>
       <div class="card">${rebuildBlock}</div>
     </section>
 
@@ -512,7 +584,7 @@ async function renderContract(cid) {
       <div class="card"><ul class="timeline">${timeline}</ul></div>
     </section>
 
-    ${known?.description ? `<section class="block"><div class="boundary"><h3>About this contract</h3><p>${esc(known.description)}</p></div></section>` : ""}
+    ${(known || ext)?.description ? `<section class="block"><div class="boundary"><h3>About this contract</h3><p>${esc((known || ext).description)}</p></div></section>` : ""}
   </div>`;
 }
 

@@ -28,8 +28,11 @@ Stellar **testnet** · deployer / admin / attestor `GC44HOYTRMJRAMK2I4IA7NIN3ZFE
 | Contract ID | `CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H` | `CCDCZFAMPOLZYIR3EIQRCLDBPNBQC2223VDWUZJN2ED3SY5MYWNRLNQF` |
 | Wasm SHA-256 | `98723b87bd32887a75500887e4614c8386cdae1d779962b5985b96a9c6b44634` | `f50d4c3f2dfb9c197ac8cbb37630693ce68908bdd39f0439782f090e5a2ca816` |
 | Deploy tx | `c9b786faa0f63ad1d23da3863ab633f24e0b924d64293abcfa614ea2f1665eb5` | `9c4cfbd86ce93ea1f1d4f7615084cefbd94d434758609eddf58a7ee7000c6a09` |
-| On-chain attestation | **#1** (self-attestation) · tx `c7e7c7a15623741ed9283c8a20b686e8f9f19a51744f4c281f332501bcae34cc` | **#2** · tx `af8e1425d34ca0c7cf844a57cd5d26e9e578871c0e4bb7c37905e5382d20ac64` |
-| Receipt | [`reports/CCX5L44G….json`](reports) | [`reports/CCDCZFAM….json`](reports) |
+| Latest on-chain attestation | **#5** (self-attestation) · tx `c514ffe6d32e726e7edcb52219ccbac65eb56090b7039c80c5773a0422491f1d` (history: #1, #3) | **#6** · tx `c06b226a3003320f15943adfb3c86f28d95b5c87857c7ca344d584d0d3999320` (history: #2, #4) |
+| Receipt (current, clean) | [`reports/CCX5L44G….json`](reports/CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H.json) — SHA-256 `aa1d6773…` | [`reports/CCDCZFAM….json`](reports/CCDCZFAMPOLZYIR3EIQRCLDBPNBQC2223VDWUZJN2ED3SY5MYWNRLNQF.json) — SHA-256 `029baf5a…` |
+| Archived earlier receipts | [`reports/archive/`](reports/archive) (#1 `453d81d9…`, #3 `85677c52…`) | [`reports/archive/`](reports/archive) (#2 `4ae7f69e…`, #4 `de007858…`) |
+
+**External contracts tested (real-world contrast, not attested):** two well-known Stellar testnet deployments from the Stellar Registry were run through the same CLI untouched — Blend `testnet-v2-pool` (`CCEBVDYM…Q44HGF`) and Soroswap `router` (`CCJUD55A…ZE7BRD`). Both carry partial build metadata but no SEP-58 `source_sha256` → `metadata_missing` (exit 2). Receipts: [`reports/external/`](reports/external). They are clickable comparison chips (“External contracts tested”) on the live explorer home page.
 
 | What | Where |
 | --- | --- |
@@ -37,8 +40,9 @@ Stellar **testnet** · deployer / admin / attestor `GC44HOYTRMJRAMK2I4IA7NIN3ZFE
 | Full evidence log (links, hashes, receipts, caveats) | [`docs/evidence.md`](docs/evidence.md) |
 | Source archive committed to by `source_sha256` | [`releases/sourceproof-v0.1.0-source.tar.gz`](releases/sourceproof-v0.1.0-source.tar.gz) — `cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a` |
 | Built Wasm with SEP-58 metadata | [`releases/verification-registry.wasm`](releases/verification-registry.wasm), [`releases/sample-counter.wasm`](releases/sample-counter.wasm) |
-| Web explorer (live) | https://sourceproof-stellar.pages.dev/ — Cloudflare Pages Free (Direct Upload) · live screenshot [`docs/screenshots/live-pages-home.png`](docs/screenshots/live-pages-home.png) |
+| Web explorer (live) | https://sourceproof-stellar.pages.dev/ — Cloudflare Pages Free (Direct Upload) · live screenshots [`docs/screenshots/live-pages-home.png`](docs/screenshots/live-pages-home.png), [`live-pages-contract-sample.png`](docs/screenshots/live-pages-contract-sample.png), [`live-pages-contract-external.png`](docs/screenshots/live-pages-contract-external.png) |
 | Web explorer (static) | [`web/`](web) — `cd web && python3 -m http.server 8787`, or deploy the folder to any static host; screenshots in [`docs/screenshots/`](docs/screenshots) |
+| Demo video (60–90 s, 1280×720 H.264) | [`docs/sourceproof-demo.mp4`](docs/sourceproof-demo.mp4) (68 s · 1280×720 · H.264 · 2.9 MB; copy at `../sourceproof-demo.mp4`) |
 
 > **Source snapshot note.** The SEP-58 archive was produced from the source tree at commit `a7e4205` (contracts, `Cargo.lock`, CLI, web explorer). Commits after that only add deployment records, receipts, screenshots, this evidence README and a mobile CSS fix — no contract source or build input changed. `sourceproof verify` checks the archive hash and rebuilds the deployed Wasm byte-for-byte.
 
@@ -54,13 +58,13 @@ That fetches the Wasm from Stellar testnet RPC, checks the source archive hash, 
 
 ### Screenshots
 
-| Desktop — explorer home (live RPC) | Desktop — contract report |
+| Desktop — explorer home (live RPC) | Desktop — contract report (clean receipt) |
 | --- | --- |
-| ![explorer home](docs/screenshots/desktop-home.png) | ![contract report](docs/screenshots/desktop-contract-sample.png) |
+| ![explorer home](docs/screenshots/live-pages-home.png) | ![contract report](docs/screenshots/desktop-contract-sample.png) |
 
-| Mobile — home | Mobile — contract report | Snapshot fallback (RPC blocked) |
+| External contract (Blend, metadata_missing) | Mobile — home | Mobile — contract report |
 | --- | --- | --- |
-| ![mobile home](docs/screenshots/mobile-home.png) | ![mobile contract](docs/screenshots/mobile-contract-sample.png) | ![fallback](docs/screenshots/desktop-home-snapshot-fallback.png) |
+| ![external contract](docs/screenshots/desktop-contract-external-blend.png) | ![mobile home](docs/screenshots/mobile-home.png) | ![mobile contract](docs/screenshots/mobile-contract-sample.png) |
 
 ---
 
@@ -127,8 +131,9 @@ node cli/bin/sourceproof.mjs snapshot --out web/data/snapshot.json
 
 Static HTML/CSS/ES modules. Reads the registry contract **directly from Stellar RPC** in your browser (`simulateTransaction` for `stats()` / `list_recent()` / `get_latest()` / `get_history()`, `getLedgerEntries` for Wasm + metadata), with a bundled snapshot fallback (`web/data/snapshot.json`).
 
-- Home: live stats, latest attestations, how it works, honest trust boundary.
-- `#/c/<contract-id>`: verification status, **byte-for-byte SHA-256 comparison**, checklist, SEP-58 metadata table, rebuild proof log, attestation history timeline, copyable CLI command, links to Stellar Expert.
+- Home: live stats, latest attestations, **“External contracts tested”** comparison chips + contrast cards (Blend testnet-v2-pool, Soroswap router → `metadata_missing`), how it works, honest trust boundary.
+- `#/c/<contract-id>`: verification status, **byte-for-byte SHA-256 comparison**, checklist, SEP-58 metadata table, rebuild proof log, attestation history timeline, copyable CLI command, links to Stellar Expert. External (unverified) contracts show `metadata_missing · not verifiable` with the exact CLI checks.
+- `web/data/snapshot.json` is the bundled fallback (6 attestations, 4 contracts: 2 verified + 2 external), regenerated with `node cli/bin/sourceproof.mjs snapshot --out web/data/snapshot.json --reports-dir web/data/reports`.
 
 ```sh
 cd web && python3 -m http.server 8787   # → http://localhost:8787
@@ -194,9 +199,10 @@ node cli/bin/sourceproof.mjs snapshot --out web/data/snapshot.json --reports-dir
 **Deliberately not done / limitations:**
 - **Web explorer does not rebuild contracts in the browser.** It shows on-chain data and bundled receipts; the independent rebuild is the CLI's job, so users need not trust our server. That is the SEP-58 spirit.
 - **Docker was not available in the build sandbox.** The demo builds and rebuilds ran locally with Rust 1.100.1 + Stellar CLI 30.1.0 — the exact toolchain versions bundled in the recorded `bldimg` image (`RUST_VERSION=1.100.1`) — and reproduced identical bytes. The CLI supports container rebuilds (`bldimg` + Docker, or `--image <img>`), but the container path itself was not executed in the sandbox.
-- **No SEP-55 GitHub attestation is published yet**, because the repository was created at the end of the build window. The CLI's `build_attestation` check therefore reports `not_found`/`unavailable`; `gh attestation verify` is implemented and reported honestly, never assumed. See `reports/*.json` → `build_attestation`.
+- **No SEP-55 GitHub attestation is published yet.** The current receipts (#5/#6) therefore report `build_attestation.status = "not_found"` (ℹ️ info, not a warning): “repository xuy227606-star/sourceproof is public; no SEP-55 GitHub build attestation is published for sha256:…”. `gh attestation verify` + the REST fallback are implemented and reported honestly, never assumed. See `reports/*.json` → `build_attestation`. Earlier receipts (#1–#4) are archived under `reports/archive/` and their history is explained in `docs/evidence.md`.
 - **Single attestor** (the deployer key `sourceproof-deployer`) is allow-listed in the deployed registry. The contract supports admin-managed allow-lists and revocation, covered by tests.
 - Testnet only. No mainnet deployment, no audit, no token, no funds.
+- **External contracts are read-only examples**: they are real testnet deployments listed in the Stellar Registry; SourceProof only ran the CLI on them (nothing was modified or attested).
 
 ---
 

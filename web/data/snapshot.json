@@ -1,16 +1,72 @@
 {
   "schema": "sourceproof.snapshot/v1",
-  "generated_at": "2026-12-23T15:26:53.973Z",
+  "generated_at": "2026-12-23T16:18:48.306Z",
   "network": "testnet",
   "rpc_url": "https://soroban-testnet.stellar.org",
   "registry_id": "CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H",
   "stats": {
-    "attestations": "2",
+    "attestations": "6",
     "contracts": "2",
     "revocations": "0",
     "wasms": "2"
   },
   "attestations": [
+    {
+      "attestor": "GC44HOYTRMJRAMK2I4IA7NIN3ZFECEUX4NNMKMRKEGVBWOP6PO3FB3GR",
+      "contract_id": "CCDCZFAMPOLZYIR3EIQRCLDBPNBQC2223VDWUZJN2ED3SY5MYWNRLNQF",
+      "id": "6",
+      "method": 1,
+      "rebuild_log_sha256": "029baf5ac9e7038c83d91ee0849bb9994b84c70bd40e7e69d311e83d84a12b21",
+      "report_uri": "https://raw.githubusercontent.com/xuy227606-star/sourceproof/main/reports/CCDCZFAMPOLZYIR3EIQRCLDBPNBQC2223VDWUZJN2ED3SY5MYWNRLNQF.json",
+      "revoke_reason": "",
+      "revoked": false,
+      "source_sha256": "cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a",
+      "source_uri": "https://raw.githubusercontent.com/xuy227606-star/sourceproof/main/releases/sourceproof-v0.1.0-source.tar.gz",
+      "verified_at": "1798042723",
+      "wasm_hash": "f50d4c3f2dfb9c197ac8cbb37630693ce68908bdd39f0439782f090e5a2ca816"
+    },
+    {
+      "attestor": "GC44HOYTRMJRAMK2I4IA7NIN3ZFECEUX4NNMKMRKEGVBWOP6PO3FB3GR",
+      "contract_id": "CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H",
+      "id": "5",
+      "method": 1,
+      "rebuild_log_sha256": "aa1d6773071b5d39f5b085fc97bfa506df0e22a6b39f4ffaebd723a4a2ad5983",
+      "report_uri": "https://raw.githubusercontent.com/xuy227606-star/sourceproof/main/reports/CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H.json",
+      "revoke_reason": "",
+      "revoked": false,
+      "source_sha256": "cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a",
+      "source_uri": "https://raw.githubusercontent.com/xuy227606-star/sourceproof/main/releases/sourceproof-v0.1.0-source.tar.gz",
+      "verified_at": "1798042718",
+      "wasm_hash": "98723b87bd32887a75500887e4614c8386cdae1d779962b5985b96a9c6b44634"
+    },
+    {
+      "attestor": "GC44HOYTRMJRAMK2I4IA7NIN3ZFECEUX4NNMKMRKEGVBWOP6PO3FB3GR",
+      "contract_id": "CCDCZFAMPOLZYIR3EIQRCLDBPNBQC2223VDWUZJN2ED3SY5MYWNRLNQF",
+      "id": "4",
+      "method": 1,
+      "rebuild_log_sha256": "de0078586ddf9db22f627a27c0f1217a3ed0a2eb28aeca82334ae729477684c0",
+      "report_uri": "https://raw.githubusercontent.com/xuy227606-star/sourceproof/main/reports/CCDCZFAMPOLZYIR3EIQRCLDBPNBQC2223VDWUZJN2ED3SY5MYWNRLNQF.json",
+      "revoke_reason": "",
+      "revoked": false,
+      "source_sha256": "cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a",
+      "source_uri": "https://raw.githubusercontent.com/xuy227606-star/sourceproof/main/releases/sourceproof-v0.1.0-source.tar.gz",
+      "verified_at": "1798042198",
+      "wasm_hash": "f50d4c3f2dfb9c197ac8cbb37630693ce68908bdd39f0439782f090e5a2ca816"
+    },
+    {
+      "attestor": "GC44HOYTRMJRAMK2I4IA7NIN3ZFECEUX4NNMKMRKEGVBWOP6PO3FB3GR",
+      "contract_id": "CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H",
+      "id": "3",
+      "method": 1,
+      "rebuild_log_sha256": "85677c5266b6ca004cafa4ee994f93e6ecdd044b41b47a8cd8e3f8a057b7b868",
+      "report_uri": "https://raw.githubusercontent.com/xuy227606-star/sourceproof/main/reports/CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H.json",
+      "revoke_reason": "",
+      "revoked": false,
+      "source_sha256": "cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a",
+      "source_uri": "https://raw.githubusercontent.com/xuy227606-star/sourceproof/main/releases/sourceproof-v0.1.0-source.tar.gz",
+      "verified_at": "1798042193",
+      "wasm_hash": "98723b87bd32887a75500887e4614c8386cdae1d779962b5985b96a9c6b44634"
+    },
     {
       "attestor": "GC44HOYTRMJRAMK2I4IA7NIN3ZFECEUX4NNMKMRKEGVBWOP6PO3FB3GR",
       "contract_id": "CCDCZFAMPOLZYIR3EIQRCLDBPNBQC2223VDWUZJN2ED3SY5MYWNRLNQF",
@@ -102,7 +158,7 @@
         "schema": "sourceproof.receipt/v1",
         "tool": "sourceproof",
         "tool_version": "0.1.0",
-        "generated_at": "2026-12-23T15:23:19.963Z",
+        "generated_at": "2026-12-23T16:15:26.869Z",
         "network": "testnet",
         "rpc_url": "https://soroban-testnet.stellar.org",
         "contract_id": "CCDCZFAMPOLZYIR3EIQRCLDBPNBQC2223VDWUZJN2ED3SY5MYWNRLNQF",
@@ -167,7 +223,7 @@
           "warnings": []
         },
         "source": {
-          "uri": "releases/sourceproof-v0.1.0-source.tar.gz",
+          "uri": "https://raw.githubusercontent.com/xuy227606-star/sourceproof/main/releases/sourceproof-v0.1.0-source.tar.gz",
           "archive_sha256": "cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a",
           "expected_sha256": "cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a",
           "hash_match": true,
@@ -195,7 +251,7 @@
             "source_repo=github:xuy227606-star/sourceproof"
           ],
           "exit_code": 0,
-          "duration_ms": 170784,
+          "duration_ms": 171504,
           "environment": {
             "stellar_version": "stellar 30.1.0 (91ab0ef30cfe5c01264433970f496d54fac70b7a)",
             "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
@@ -204,12 +260,12 @@
             "environment_match": true
           },
           "stdout_tail": "",
-          "stderr_tail": "ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=/workspace/tools/rust/cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.1.0 cargo rustc --locked --manifest-path=contracts/sample-counter/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release\n   Compiling proc-macro2 v1.0.107\n   Compiling unicode-ident v1.0.27\n   Compiling quote v1.0.47\n   Compiling syn v3.0.10\n   Compiling serde_core v1.0.230\n   Compiling zmij v1.0.23\n   Compiling serde v1.0.230\n   Compiling serde_derive v1.0.230\n   Compiling serde_json v1.0.157\n   Compiling memchr v2.8.4\n   Compiling itoa v1.0.19\n   Compiling syn v2.0.119\n   Compiling crate-git-revision v0.0.9\n   Compiling strsim v0.11.1\n   Compiling ident_case v1.0.1\n   Compiling version_check v0.9.5\n   Compiling generic-array v0.14.9\n   Compiling zeroize_derive v1.5.0\n   Compiling heapless v0.9.4\n   Compiling typenum v1.20.1\n   Compiling darling_core v0.24.1\n   Compiling stellar-strkey v1.0.0\n   Compiling autocfg v1.5.2\n   Compiling darling_macro v0.24.1\n   Compiling byteorder v1.5.1\n   Compiling schemars v0.8.22\n   Compiling hash32 v0.3.1\n   Compiling darling v0.24.1\n   Compiling crypto-common v0.1.6\n   Compiling block-buffer v0.10.4\n   Compiling zeroize v1.9.2\n   Compiling dyn-clone v1.0.20\n   Compiling stable_deref_trait v1.2.1\n   Compiling digest v0.10.7\n   Compiling serde_with_macros v3.25.0\n   Compiling stellar-xdr v30.0.0\n   Compiling data-encoding v2.11.1\n   Compiling cfg-if v1.0.5\n   Compiling cpufeatures v0.2.17\n   Compiling sha2 v0.10.9\n   Compiling serde_with v3.25.0\n   Compiling cfg_eval v0.1.2\n   Compiling hex v0.4.3\n   Compiling ethnum v1.5.3\n   Compiling escape-bytes v0.1.1\n   Compiling semver v1.0.28\n   Compiling num-traits v0.2.19\n   Compiling soroban-env-common v30.0.1\n   Compiling equivalent v1.0.3\n   Compiling hashbrown v0.17.2\n   Compiling either v1.19.0\n   Compiling thiserror v1.0.69\n   Compiling itertools v0.13.0\n   Compiling indexmap v2.15.0\n   Compiling thiserror-impl v1.0.69\n   Compiling wasmparser v0.116.1\n   Compiling soroban-env-macros v30.0.1\n   Compiling num-derive v0.4.2\n   Compiling prettyplease v0.2.37\n   Compiling fnv v1.0.7\n   Compiling darling_core v0.20.11\n   Compiling base64 v0.22.1\n   Compiling soroban-spec v30.1.0\n   Compiling darling_macro v0.20.11\n   Compiling soroban-meta v30.1.0\n   Compiling num-integer v0.1.47\n   Compiling rustc_version v0.4.1\n   Compiling static_assertions v1.1.0\n   Compiling soroban-sdk v30.1.0\n   Compiling num-bigint v0.4.8\n   Compiling soroban-spec-rust v30.1.0\n   Compiling darling v0.20.11\n   Compiling macro-string v0.1.4\n   Compiling heck v0.5.0\n   Compiling soroban-sdk-macros v30.1.0\n   Compiling bytes-lit v0.0.6\n   Compiling soroban-env-guest v30.0.1\n   Compiling visibility v0.1.1\n   Compiling sample-counter v0.1.0 (/workspace/.sourceproof-work/sourceproof-lPOnqn/extract/source/contracts/sample-counter)\n    Finished `release` profile [optimized] target(s) in 2m 50s\nℹ️  Build Summary:\n    Wasm File: target/wasm32v1-none/release/sample_counter.wasm (1415 bytes optimized (original size was 1500 bytes))\n    Wasm Hash: f50d4c3f2dfb9c197ac8cbb37630693ce68908bdd39f0439782f090e5a2ca816\n    Wasm Size: 1415 bytes optimized (original size was 1500 bytes)\n    Exported Functions: 4 found\n      • count\n      • increment\n      • reset\n      • version\n✅ Build Complete\n\n"
+          "stderr_tail": "ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=/workspace/tools/rust/cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.1.0 cargo rustc --locked --manifest-path=contracts/sample-counter/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release\n   Compiling proc-macro2 v1.0.107\n   Compiling quote v1.0.47\n   Compiling unicode-ident v1.0.27\n   Compiling syn v3.0.10\n   Compiling serde_core v1.0.230\n   Compiling serde v1.0.230\n   Compiling zmij v1.0.23\n   Compiling serde_derive v1.0.230\n   Compiling serde_json v1.0.157\n   Compiling itoa v1.0.19\n   Compiling memchr v2.8.4\n   Compiling syn v2.0.119\n   Compiling crate-git-revision v0.0.9\n   Compiling ident_case v1.0.1\n   Compiling strsim v0.11.1\n   Compiling version_check v0.9.5\n   Compiling generic-array v0.14.9\n   Compiling zeroize_derive v1.5.0\n   Compiling heapless v0.9.4\n   Compiling typenum v1.20.1\n   Compiling darling_core v0.24.1\n   Compiling stellar-strkey v1.0.0\n   Compiling autocfg v1.5.2\n   Compiling darling_macro v0.24.1\n   Compiling byteorder v1.5.1\n   Compiling schemars v0.8.22\n   Compiling hash32 v0.3.1\n   Compiling darling v0.24.1\n   Compiling crypto-common v0.1.6\n   Compiling block-buffer v0.10.4\n   Compiling zeroize v1.9.2\n   Compiling dyn-clone v1.0.20\n   Compiling stable_deref_trait v1.2.1\n   Compiling digest v0.10.7\n   Compiling serde_with_macros v3.25.0\n   Compiling stellar-xdr v30.0.0\n   Compiling cfg-if v1.0.5\n   Compiling data-encoding v2.11.1\n   Compiling cpufeatures v0.2.17\n   Compiling sha2 v0.10.9\n   Compiling serde_with v3.25.0\n   Compiling cfg_eval v0.1.2\n   Compiling hex v0.4.3\n   Compiling ethnum v1.5.3\n   Compiling escape-bytes v0.1.1\n   Compiling semver v1.0.28\n   Compiling num-traits v0.2.19\n   Compiling soroban-env-common v30.0.1\n   Compiling equivalent v1.0.3\n   Compiling hashbrown v0.17.2\n   Compiling either v1.19.0\n   Compiling thiserror v1.0.69\n   Compiling itertools v0.13.0\n   Compiling indexmap v2.15.0\n   Compiling thiserror-impl v1.0.69\n   Compiling wasmparser v0.116.1\n   Compiling soroban-env-macros v30.0.1\n   Compiling num-derive v0.4.2\n   Compiling prettyplease v0.2.37\n   Compiling fnv v1.0.7\n   Compiling darling_core v0.20.11\n   Compiling base64 v0.22.1\n   Compiling soroban-spec v30.1.0\n   Compiling darling_macro v0.20.11\n   Compiling soroban-meta v30.1.0\n   Compiling num-integer v0.1.47\n   Compiling rustc_version v0.4.1\n   Compiling static_assertions v1.1.0\n   Compiling soroban-sdk v30.1.0\n   Compiling num-bigint v0.4.8\n   Compiling soroban-spec-rust v30.1.0\n   Compiling darling v0.20.11\n   Compiling macro-string v0.1.4\n   Compiling heck v0.5.0\n   Compiling soroban-sdk-macros v30.1.0\n   Compiling bytes-lit v0.0.6\n   Compiling soroban-env-guest v30.0.1\n   Compiling visibility v0.1.1\n   Compiling sample-counter v0.1.0 (/workspace/.sourceproof-work/sourceproof-vDEZoz/extract/source/contracts/sample-counter)\n    Finished `release` profile [optimized] target(s) in 2m 50s\nℹ️  Build Summary:\n    Wasm File: target/wasm32v1-none/release/sample_counter.wasm (1415 bytes optimized (original size was 1500 bytes))\n    Wasm Hash: f50d4c3f2dfb9c197ac8cbb37630693ce68908bdd39f0439782f090e5a2ca816\n    Wasm Size: 1415 bytes optimized (original size was 1500 bytes)\n    Exported Functions: 4 found\n      • count\n      • increment\n      • reset\n      • version\n✅ Build Complete\n\n"
         },
         "build_attestation": {
           "repo": "github:xuy227606-star/sourceproof",
-          "status": "unavailable",
-          "detail": "repository xuy227606-star/sourceproof is not publicly reachable (HTTP 404)"
+          "status": "not_found",
+          "detail": "repository xuy227606-star/sourceproof is public; no SEP-55 GitHub build attestation is published for sha256:f50d4c3f2dfb9c197ac8cbb37630693ce68908bdd39f0439782f090e5a2ca816. SEP-55 is optional when a rebuild passes."
         },
         "checks": [
           {
@@ -240,7 +296,7 @@
             "id": "rebuild",
             "title": "Rebuild from source in a clean directory",
             "status": "pass",
-            "detail": "local-toolchain · exit 0 · 170784 ms · sample_counter.wasm (1415 bytes)"
+            "detail": "local-toolchain · exit 0 · 171504 ms · sample_counter.wasm (1415 bytes)"
           },
           {
             "id": "byte_compare",
@@ -251,14 +307,14 @@
           {
             "id": "build_attestation",
             "title": "SEP-55 GitHub build attestation",
-            "status": "warn",
-            "detail": "repository xuy227606-star/sourceproof is not publicly reachable (HTTP 404)"
+            "status": "info",
+            "detail": "repository xuy227606-star/sourceproof is public; no SEP-55 GitHub build attestation is published for sha256:f50d4c3f2dfb9c197ac8cbb37630693ce68908bdd39f0439782f090e5a2ca816. SEP-55 is optional when a rebuild passes."
           }
         ],
-        "receipt_sha256": "f3b172c2f137afa19aba09936af77f5f713d49b54d565ee2e2722b1b173d957e",
-        "execution_command": "npx sourceproof verify CCDCZFAMPOLZYIR3EIQRCLDBPNBQC2223VDWUZJN2ED3SY5MYWNRLNQF --network testnet --source releases/sourceproof-v0.1.0-source.tar.gz"
+        "receipt_sha256": "02b5c812babc651c8e055fa22d0254011efe06acd43b527d509b8edda94ca340",
+        "execution_command": "npx sourceproof verify CCDCZFAMPOLZYIR3EIQRCLDBPNBQC2223VDWUZJN2ED3SY5MYWNRLNQF --network testnet"
       },
-      "latest_attestation_id": "2"
+      "latest_attestation_id": "6"
     },
     "CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H": {
       "contract_id": "CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H",
@@ -321,7 +377,7 @@
         "schema": "sourceproof.receipt/v1",
         "tool": "sourceproof",
         "tool_version": "0.1.0",
-        "generated_at": "2026-12-23T15:20:16.533Z",
+        "generated_at": "2026-12-23T16:12:42.766Z",
         "network": "testnet",
         "rpc_url": "https://soroban-testnet.stellar.org",
         "contract_id": "CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H",
@@ -386,7 +442,7 @@
           "warnings": []
         },
         "source": {
-          "uri": "releases/sourceproof-v0.1.0-source.tar.gz",
+          "uri": "https://raw.githubusercontent.com/xuy227606-star/sourceproof/main/releases/sourceproof-v0.1.0-source.tar.gz",
           "archive_sha256": "cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a",
           "expected_sha256": "cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a",
           "hash_match": true,
@@ -414,7 +470,7 @@
             "source_repo=github:xuy227606-star/sourceproof"
           ],
           "exit_code": 0,
-          "duration_ms": 163927,
+          "duration_ms": 156691,
           "environment": {
             "stellar_version": "stellar 30.1.0 (91ab0ef30cfe5c01264433970f496d54fac70b7a)",
             "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
@@ -423,12 +479,12 @@
             "environment_match": true
           },
           "stdout_tail": "",
-          "stderr_tail": "ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=/workspace/tools/rust/cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.1.0 cargo rustc --locked --manifest-path=contracts/verification-registry/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release\n   Compiling proc-macro2 v1.0.107\n   Compiling quote v1.0.47\n   Compiling unicode-ident v1.0.27\n   Compiling syn v3.0.10\n   Compiling serde_core v1.0.230\n   Compiling serde v1.0.230\n   Compiling zmij v1.0.23\n   Compiling serde_derive v1.0.230\n   Compiling serde_json v1.0.157\n   Compiling memchr v2.8.4\n   Compiling itoa v1.0.19\n   Compiling syn v2.0.119\n   Compiling crate-git-revision v0.0.9\n   Compiling ident_case v1.0.1\n   Compiling strsim v0.11.1\n   Compiling version_check v0.9.5\n   Compiling generic-array v0.14.9\n   Compiling zeroize_derive v1.5.0\n   Compiling heapless v0.9.4\n   Compiling typenum v1.20.1\n   Compiling darling_core v0.24.1\n   Compiling stellar-strkey v1.0.0\n   Compiling autocfg v1.5.2\n   Compiling darling_macro v0.24.1\n   Compiling schemars v0.8.22\n   Compiling byteorder v1.5.1\n   Compiling hash32 v0.3.1\n   Compiling darling v0.24.1\n   Compiling block-buffer v0.10.4\n   Compiling crypto-common v0.1.6\n   Compiling zeroize v1.9.2\n   Compiling stable_deref_trait v1.2.1\n   Compiling dyn-clone v1.0.20\n   Compiling digest v0.10.7\n   Compiling serde_with_macros v3.25.0\n   Compiling stellar-xdr v30.0.0\n   Compiling data-encoding v2.11.1\n   Compiling cfg-if v1.0.5\n   Compiling cpufeatures v0.2.17\n   Compiling sha2 v0.10.9\n   Compiling serde_with v3.25.0\n   Compiling cfg_eval v0.1.2\n   Compiling hex v0.4.3\n   Compiling escape-bytes v0.1.1\n   Compiling ethnum v1.5.3\n   Compiling semver v1.0.28\n   Compiling num-traits v0.2.19\n   Compiling soroban-env-common v30.0.1\n   Compiling either v1.19.0\n   Compiling thiserror v1.0.69\n   Compiling equivalent v1.0.3\n   Compiling hashbrown v0.17.2\n   Compiling indexmap v2.15.0\n   Compiling itertools v0.13.0\n   Compiling thiserror-impl v1.0.69\n   Compiling soroban-env-macros v30.0.1\n   Compiling wasmparser v0.116.1\n   Compiling num-derive v0.4.2\n   Compiling prettyplease v0.2.37\n   Compiling fnv v1.0.7\n   Compiling darling_core v0.20.11\n   Compiling base64 v0.22.1\n   Compiling soroban-spec v30.1.0\n   Compiling darling_macro v0.20.11\n   Compiling soroban-meta v30.1.0\n   Compiling num-integer v0.1.47\n   Compiling rustc_version v0.4.1\n   Compiling static_assertions v1.1.0\n   Compiling soroban-sdk v30.1.0\n   Compiling num-bigint v0.4.8\n   Compiling soroban-spec-rust v30.1.0\n   Compiling darling v0.20.11\n   Compiling macro-string v0.1.4\n   Compiling heck v0.5.0\n   Compiling soroban-sdk-macros v30.1.0\n   Compiling bytes-lit v0.0.6\n   Compiling soroban-env-guest v30.0.1\n   Compiling visibility v0.1.1\n   Compiling verification-registry v0.1.0 (/workspace/.sourceproof-work/sourceproof-YaaOVC/extract/source/contracts/verification-registry)\n    Finished `release` profile [optimized] target(s) in 2m 43s\nℹ️  Build Summary:\n    Wasm File: target/wasm32v1-none/release/verification_registry.wasm (12194 bytes optimized (original size was 13930 bytes))\n    Wasm Hash: 98723b87bd32887a75500887e4614c8386cdae1d779962b5985b96a9c6b44634\n    Wasm Size: 12194 bytes optimized (original size was 13930 bytes)\n    Exported Functions: 13 found\n      • __constructor\n      • add_attestor\n      • attest\n      • get_admin\n      • get_attestation\n      • get_attestors\n      • get_history\n      • get_latest\n      • is_attestor\n      • list_recent\n      • remove_attestor\n      • revoke\n      • stats\n✅ Build Complete\n\n"
+          "stderr_tail": "ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=/workspace/tools/rust/cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.1.0 cargo rustc --locked --manifest-path=contracts/verification-registry/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release\n   Compiling proc-macro2 v1.0.107\n   Compiling unicode-ident v1.0.27\n   Compiling quote v1.0.47\n   Compiling syn v3.0.10\n   Compiling serde_core v1.0.230\n   Compiling zmij v1.0.23\n   Compiling serde v1.0.230\n   Compiling serde_derive v1.0.230\n   Compiling serde_json v1.0.157\n   Compiling memchr v2.8.4\n   Compiling itoa v1.0.19\n   Compiling syn v2.0.119\n   Compiling crate-git-revision v0.0.9\n   Compiling ident_case v1.0.1\n   Compiling strsim v0.11.1\n   Compiling version_check v0.9.5\n   Compiling generic-array v0.14.9\n   Compiling zeroize_derive v1.5.0\n   Compiling heapless v0.9.4\n   Compiling typenum v1.20.1\n   Compiling darling_core v0.24.1\n   Compiling stellar-strkey v1.0.0\n   Compiling autocfg v1.5.2\n   Compiling darling_macro v0.24.1\n   Compiling byteorder v1.5.1\n   Compiling schemars v0.8.22\n   Compiling hash32 v0.3.1\n   Compiling darling v0.24.1\n   Compiling crypto-common v0.1.6\n   Compiling block-buffer v0.10.4\n   Compiling zeroize v1.9.2\n   Compiling dyn-clone v1.0.20\n   Compiling stable_deref_trait v1.2.1\n   Compiling digest v0.10.7\n   Compiling serde_with_macros v3.25.0\n   Compiling stellar-xdr v30.0.0\n   Compiling data-encoding v2.11.1\n   Compiling cfg-if v1.0.5\n   Compiling cpufeatures v0.2.17\n   Compiling sha2 v0.10.9\n   Compiling serde_with v3.25.0\n   Compiling cfg_eval v0.1.2\n   Compiling hex v0.4.3\n   Compiling ethnum v1.5.3\n   Compiling escape-bytes v0.1.1\n   Compiling semver v1.0.28\n   Compiling num-traits v0.2.19\n   Compiling soroban-env-common v30.0.1\n   Compiling equivalent v1.0.3\n   Compiling hashbrown v0.17.2\n   Compiling either v1.19.0\n   Compiling thiserror v1.0.69\n   Compiling itertools v0.13.0\n   Compiling indexmap v2.15.0\n   Compiling thiserror-impl v1.0.69\n   Compiling wasmparser v0.116.1\n   Compiling soroban-env-macros v30.0.1\n   Compiling num-derive v0.4.2\n   Compiling fnv v1.0.7\n   Compiling prettyplease v0.2.37\n   Compiling darling_core v0.20.11\n   Compiling base64 v0.22.1\n   Compiling soroban-spec v30.1.0\n   Compiling darling_macro v0.20.11\n   Compiling soroban-meta v30.1.0\n   Compiling num-integer v0.1.47\n   Compiling rustc_version v0.4.1\n   Compiling static_assertions v1.1.0\n   Compiling soroban-sdk v30.1.0\n   Compiling num-bigint v0.4.8\n   Compiling soroban-spec-rust v30.1.0\n   Compiling darling v0.20.11\n   Compiling macro-string v0.1.4\n   Compiling heck v0.5.0\n   Compiling soroban-sdk-macros v30.1.0\n   Compiling bytes-lit v0.0.6\n   Compiling soroban-env-guest v30.0.1\n   Compiling visibility v0.1.1\n   Compiling verification-registry v0.1.0 (/workspace/.sourceproof-work/sourceproof-RfIaQw/extract/source/contracts/verification-registry)\n    Finished `release` profile [optimized] target(s) in 2m 36s\nℹ️  Build Summary:\n    Wasm File: target/wasm32v1-none/release/verification_registry.wasm (12194 bytes optimized (original size was 13930 bytes))\n    Wasm Hash: 98723b87bd32887a75500887e4614c8386cdae1d779962b5985b96a9c6b44634\n    Wasm Size: 12194 bytes optimized (original size was 13930 bytes)\n    Exported Functions: 13 found\n      • __constructor\n      • add_attestor\n      • attest\n      • get_admin\n      • get_attestation\n      • get_attestors\n      • get_history\n      • get_latest\n      • is_attestor\n      • list_recent\n      • remove_attestor\n      • revoke\n      • stats\n✅ Build Complete\n\n"
         },
         "build_attestation": {
           "repo": "github:xuy227606-star/sourceproof",
-          "status": "unavailable",
-          "detail": "repository xuy227606-star/sourceproof is not publicly reachable (HTTP 404)"
+          "status": "not_found",
+          "detail": "repository xuy227606-star/sourceproof is public; no SEP-55 GitHub build attestation is published for sha256:98723b87bd32887a75500887e4614c8386cdae1d779962b5985b96a9c6b44634. SEP-55 is optional when a rebuild passes."
         },
         "checks": [
           {
@@ -459,7 +515,7 @@
             "id": "rebuild",
             "title": "Rebuild from source in a clean directory",
             "status": "pass",
-            "detail": "local-toolchain · exit 0 · 163927 ms · verification_registry.wasm (12194 bytes)"
+            "detail": "local-toolchain · exit 0 · 156691 ms · verification_registry.wasm (12194 bytes)"
           },
           {
             "id": "byte_compare",
@@ -470,14 +526,238 @@
           {
             "id": "build_attestation",
             "title": "SEP-55 GitHub build attestation",
-            "status": "warn",
-            "detail": "repository xuy227606-star/sourceproof is not publicly reachable (HTTP 404)"
+            "status": "info",
+            "detail": "repository xuy227606-star/sourceproof is public; no SEP-55 GitHub build attestation is published for sha256:98723b87bd32887a75500887e4614c8386cdae1d779962b5985b96a9c6b44634. SEP-55 is optional when a rebuild passes."
           }
         ],
-        "receipt_sha256": "b7fe3392a48593d4b8c2b93d2b9636f8e59dfc1037647502447d2924ef6e6873",
-        "execution_command": "npx sourceproof verify CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H --network testnet --source releases/sourceproof-v0.1.0-source.tar.gz"
+        "receipt_sha256": "4756514952dbdde85ab46ff145eda0e0f86c205a1b037ab412c2919dfd06875e",
+        "execution_command": "npx sourceproof verify CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H --network testnet"
       },
-      "latest_attestation_id": "1"
+      "latest_attestation_id": "5"
+    },
+    "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF": {
+      "contract_id": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+      "wasm_hash": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+      "wasm_size": 57328,
+      "meta": {
+        "entries": [
+          {
+            "key": "rsver",
+            "val": "1.81.0"
+          },
+          {
+            "key": "rssdkver",
+            "val": "22.0.7#211569aa49c8d896877dfca1f2eb4fe9071121c8"
+          },
+          {
+            "key": "source_repo",
+            "val": "github:blend-capital/blend-contracts-v2"
+          }
+        ],
+        "bldopt": [],
+        "bldarg": [],
+        "rsver": "1.81.0",
+        "rssdkver": "22.0.7#211569aa49c8d896877dfca1f2eb4fe9071121c8",
+        "source_repo": "github:blend-capital/blend-contracts-v2",
+        "warnings": [
+          "SEP-58 source_sha256 is missing",
+          "SEP-58 bldimg is not recorded; rebuild relies on matching the local toolchain to rsver/cliver",
+          "SEP-58 bldopt has no --locked; dependency resolution could drift between rebuilds"
+        ]
+      },
+      "receipt": {
+        "schema": "sourceproof.receipt/v1",
+        "tool": "sourceproof",
+        "tool_version": "0.1.0",
+        "generated_at": "2026-12-23T16:10:08.504Z",
+        "network": "testnet",
+        "rpc_url": "https://soroban-testnet.stellar.org",
+        "contract_id": "CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF",
+        "status": "metadata_missing",
+        "onchain_wasm_sha256": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+        "onchain_wasm_size": 57328,
+        "rebuilt_wasm_sha256": null,
+        "rebuilt_wasm_size": null,
+        "byte_identical": null,
+        "first_diff_offset": null,
+        "metadata": {
+          "entries": [
+            {
+              "key": "rsver",
+              "val": "1.81.0"
+            },
+            {
+              "key": "rssdkver",
+              "val": "22.0.7#211569aa49c8d896877dfca1f2eb4fe9071121c8"
+            },
+            {
+              "key": "source_repo",
+              "val": "github:blend-capital/blend-contracts-v2"
+            }
+          ],
+          "bldopt": [],
+          "bldarg": [],
+          "rsver": "1.81.0",
+          "rssdkver": "22.0.7#211569aa49c8d896877dfca1f2eb4fe9071121c8",
+          "source_repo": "github:blend-capital/blend-contracts-v2",
+          "warnings": [
+            "SEP-58 source_sha256 is missing",
+            "SEP-58 bldimg is not recorded; rebuild relies on matching the local toolchain to rsver/cliver",
+            "SEP-58 bldopt has no --locked; dependency resolution could drift between rebuilds"
+          ]
+        },
+        "source": {
+          "uri": null,
+          "archive_sha256": null,
+          "expected_sha256": null,
+          "hash_match": null,
+          "bytes": null
+        },
+        "rebuild": {
+          "method": "skipped",
+          "command": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "environment": {
+            "stellar_version": null,
+            "rustc_version": null,
+            "expected_cliver": null,
+            "expected_rsver": "1.81.0",
+            "environment_match": null
+          },
+          "stdout_tail": null,
+          "stderr_tail": null
+        },
+        "build_attestation": {
+          "repo": null,
+          "status": "skipped",
+          "detail": "not checked"
+        },
+        "checks": [
+          {
+            "id": "wasm_fetch",
+            "title": "Fetch on-chain Wasm from Stellar RPC",
+            "status": "pass",
+            "detail": "sha256 a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e · 57328 bytes"
+          },
+          {
+            "id": "sep58_metadata",
+            "title": "Parse SEP-58 build metadata (contractmetav0)",
+            "status": "fail",
+            "detail": "metadata present (rsver, rssdkver, source_repo) but SEP-58 source_sha256 is missing"
+          }
+        ],
+        "receipt_sha256": "9bde7a32766bfed2d5f274e38d9ea7193deb85bb06859283e253d507363c4128",
+        "execution_command": "npx sourceproof verify CCEBVDYM32YNYCVNRXQKDFFPISJJCV557CDZEIRBEE4NCV4KHPQ44HGF --network testnet"
+      },
+      "latest_attestation_id": null
+    },
+    "CCJUD55AG6W5HAI5LRVNKAE5WDP5XGZBUDS5WNTIVDU7O264UZZE7BRD": {
+      "contract_id": "CCJUD55AG6W5HAI5LRVNKAE5WDP5XGZBUDS5WNTIVDU7O264UZZE7BRD",
+      "wasm_hash": "4b95bbf9caec2c6e00c786f53c5f392c2fcdb8435ac0a862ab5e0645eb65824c",
+      "wasm_size": 34199,
+      "meta": {
+        "entries": [
+          {
+            "key": "rsver",
+            "val": "1.83.0"
+          },
+          {
+            "key": "rssdkver",
+            "val": "20.2.0#6e198b79a51c48ccc8f22b02dcc4046d8cb7a887"
+          }
+        ],
+        "bldopt": [],
+        "bldarg": [],
+        "rsver": "1.83.0",
+        "rssdkver": "20.2.0#6e198b79a51c48ccc8f22b02dcc4046d8cb7a887",
+        "warnings": [
+          "SEP-58 source_sha256 is missing",
+          "SEP-58 bldimg is not recorded; rebuild relies on matching the local toolchain to rsver/cliver",
+          "SEP-58 bldopt has no --locked; dependency resolution could drift between rebuilds"
+        ]
+      },
+      "receipt": {
+        "schema": "sourceproof.receipt/v1",
+        "tool": "sourceproof",
+        "tool_version": "0.1.0",
+        "generated_at": "2026-12-23T16:10:08.988Z",
+        "network": "testnet",
+        "rpc_url": "https://soroban-testnet.stellar.org",
+        "contract_id": "CCJUD55AG6W5HAI5LRVNKAE5WDP5XGZBUDS5WNTIVDU7O264UZZE7BRD",
+        "status": "metadata_missing",
+        "onchain_wasm_sha256": "4b95bbf9caec2c6e00c786f53c5f392c2fcdb8435ac0a862ab5e0645eb65824c",
+        "onchain_wasm_size": 34199,
+        "rebuilt_wasm_sha256": null,
+        "rebuilt_wasm_size": null,
+        "byte_identical": null,
+        "first_diff_offset": null,
+        "metadata": {
+          "entries": [
+            {
+              "key": "rsver",
+              "val": "1.83.0"
+            },
+            {
+              "key": "rssdkver",
+              "val": "20.2.0#6e198b79a51c48ccc8f22b02dcc4046d8cb7a887"
+            }
+          ],
+          "bldopt": [],
+          "bldarg": [],
+          "rsver": "1.83.0",
+          "rssdkver": "20.2.0#6e198b79a51c48ccc8f22b02dcc4046d8cb7a887",
+          "warnings": [
+            "SEP-58 source_sha256 is missing",
+            "SEP-58 bldimg is not recorded; rebuild relies on matching the local toolchain to rsver/cliver",
+            "SEP-58 bldopt has no --locked; dependency resolution could drift between rebuilds"
+          ]
+        },
+        "source": {
+          "uri": null,
+          "archive_sha256": null,
+          "expected_sha256": null,
+          "hash_match": null,
+          "bytes": null
+        },
+        "rebuild": {
+          "method": "skipped",
+          "command": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "environment": {
+            "stellar_version": null,
+            "rustc_version": null,
+            "expected_cliver": null,
+            "expected_rsver": "1.83.0",
+            "environment_match": null
+          },
+          "stdout_tail": null,
+          "stderr_tail": null
+        },
+        "build_attestation": {
+          "repo": null,
+          "status": "skipped",
+          "detail": "not checked"
+        },
+        "checks": [
+          {
+            "id": "wasm_fetch",
+            "title": "Fetch on-chain Wasm from Stellar RPC",
+            "status": "pass",
+            "detail": "sha256 4b95bbf9caec2c6e00c786f53c5f392c2fcdb8435ac0a862ab5e0645eb65824c · 34199 bytes"
+          },
+          {
+            "id": "sep58_metadata",
+            "title": "Parse SEP-58 build metadata (contractmetav0)",
+            "status": "fail",
+            "detail": "metadata present (rsver, rssdkver) but SEP-58 source_sha256 is missing"
+          }
+        ],
+        "receipt_sha256": "8da277e1a5e8b492f1b4354dfc0700a9ed5ba547a62bbe7a14829dfb282b7ba9",
+        "execution_command": "npx sourceproof verify CCJUD55AG6W5HAI5LRVNKAE5WDP5XGZBUDS5WNTIVDU7O264UZZE7BRD --network testnet"
+      },
+      "latest_attestation_id": null
     }
   },
   "errors": []

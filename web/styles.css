@@ -108,6 +108,15 @@ h1.hero-title .grad { background: linear-gradient(100deg, var(--mint), #7dd3fc 5
   border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px;
 }
 .chip:hover { color: var(--mint); border-color: rgba(62, 230, 168, 0.45); }
+.chip-external { border-color: rgba(251, 191, 36, 0.28); }
+.chip-external:hover { color: var(--amber); border-color: rgba(251, 191, 36, 0.6); }
+.chip .chip-tag { color: var(--amber); margin-left: 6px; font-size: 0.7rem; opacity: 0.9; }
+.external-chips { margin-top: 9px; }
+.ext-card { display: block; }
+.ext-card:hover { color: inherit; border-color: rgba(251, 191, 36, 0.45); }
+.ext-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.ext-card-head h3 { margin: 0; }
+.ext-meta { margin-top: 10px; word-break: break-all; color: var(--muted); font-size: 0.78rem; }
 
 /* ---- stats ---- */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 38px 0 8px; }
@@ -222,4 +231,5 @@ h2.sec { margin: 0; font-size: clamp(1.35rem, 2.6vw, 1.8rem); letter-spacing: -0
   .hero { padding: 46px 0 26px; }
   .searchbar { flex-direction: column; }
   .searchbar .btn { justify-content: center; }
+  .ext-card-head { flex-direction: column; gap: 6px; }
 }

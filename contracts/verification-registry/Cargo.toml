@@ -1,0 +1,17 @@
+[package]
+name = "verification-registry"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+description = "SourceProof: on-chain registry of reproducible-build source verification attestations"
+
+[lib]
+crate-type = ["lib", "cdylib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

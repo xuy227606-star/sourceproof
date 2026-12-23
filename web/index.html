@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SourceProof — verifiable source for Soroban contracts</title>
+    <meta
+      name="description"
+      content="SourceProof checks that a Soroban contract's on-chain Wasm was rebuilt byte-for-byte from the source it claims: SEP-58 metadata, clean-directory rebuild, SHA-256 comparison and an on-chain verification registry on Stellar."
+    />
+    <meta name="color-scheme" content="dark" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="icon" href="./badge.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#/" aria-label="SourceProof home">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="#0e1726" stroke="#2a3a55" />
+            <path d="M9 16.5l4.2 4.2L23 11" stroke="#3ee6a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>SourceProof</span>
+        </a>
+        <nav class="topnav" aria-label="Primary">
+          <a href="#/">Explorer</a>
+          <a href="#how">How it works</a>
+          <a id="nav-github" href="https://github.com/xuy227606-star/sourceproof" rel="noopener" target="_blank">GitHub</a>
+        </nav>
+        <span class="net-pill" id="net-pill"><span class="dot"></span><span id="net-label">Stellar Testnet</span></span>
+      </div>
+    </header>
+
+    <main id="app">
+      <div class="container loading">Loading SourceProof explorer…</div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong style="color: var(--muted)">SourceProof</strong> · zero-tracking static explorer · reads Stellar RPC directly from your browser
+        </div>
+        <div>
+          <a id="foot-github" href="https://github.com/xuy227606-star/sourceproof" rel="noopener" target="_blank">GitHub</a>
+          ·
+          <a href="https://developers.stellar.org/docs/build/guides/conventions/verify-deployed-contract" rel="noopener" target="_blank">Stellar docs: verify a deployed contract</a>
+          ·
+          <a href="https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0058.md" rel="noopener" target="_blank">SEP-58</a>
+          ·
+          <a href="https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0055.md" rel="noopener" target="_blank">SEP-55</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

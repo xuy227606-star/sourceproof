@@ -59,3 +59,17 @@ The raw URL returns the archive bytes whose SHA-256 is `cf399f98…` (checked at
 ## Superseded test deployments (not referenced anywhere)
 
 While iterating, earlier testnet deployments of the same Wasm lineage were made with the same deployer key (`CALFZSRJ…DW3Z`, `CB7MWWV…AIF`, `CDWBPB3…DN`). Only the contracts in the table above are referenced by the repo, receipts, explorer snapshot and README.
+
+## Independent re-verify (after publication)
+
+Running `node cli/bin/sourceproof.mjs verify <sample-counter> --network testnet --json` with **no `--source` flag** downloads the archive from the SEP-58 `source_uri` on GitHub, verifies `source_sha256`, rebuilds in a clean directory and compares bytes:
+
+- status `verified`, `byte_identical: true`, rebuilt == on-chain `f50d4c3f…`, rebuild 178.6 s, `build_attestation: not_found` (repo is public; no SEP-55 attestation is published).
+- receipt saved as `docs/reverify-sample.json` (`receipt_sha256` inside).
+
+Negative tests (same CLI):
+
+| Case | Result |
+| --- | --- |
+| Tampered source archive (1 bit flipped) on registry `CCX5L44…` | exit **1**, `status: failed`, `source_hash`: `TAMPERED/MISMATCH: archive sha256 d105a9f4… ≠ metadata source_sha256 cf399f98…` |
+| Contract without SEP-58 metadata (`CBEBVBW5YHMNYJIK65WEK4AWVL4N3JS77CL5AB47ZJKHNBZFUILICENY`, testnet hello-world) | exit **2**, `status: metadata_missing` |

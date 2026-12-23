@@ -42,7 +42,7 @@ Stellar **testnet** · deployer / admin / attestor `GC44HOYTRMJRAMK2I4IA7NIN3ZFE
 | Built Wasm with SEP-58 metadata | [`releases/verification-registry.wasm`](releases/verification-registry.wasm), [`releases/sample-counter.wasm`](releases/sample-counter.wasm) |
 | Web explorer (live) | https://sourceproof-stellar.pages.dev/ — Cloudflare Pages Free (Direct Upload) · live screenshots [`docs/screenshots/live-pages-home.png`](docs/screenshots/live-pages-home.png), [`live-pages-contract-sample.png`](docs/screenshots/live-pages-contract-sample.png), [`live-pages-contract-external.png`](docs/screenshots/live-pages-contract-external.png) |
 | Web explorer (static) | [`web/`](web) — `cd web && python3 -m http.server 8787`, or deploy the folder to any static host; screenshots in [`docs/screenshots/`](docs/screenshots) |
-| Demo video (60–90 s, 1280×720 H.264) | [`docs/sourceproof-demo.mp4`](docs/sourceproof-demo.mp4) (68 s · 1280×720 · H.264 · 2.9 MB; copy at `../sourceproof-demo.mp4`) |
+| Demo video (68 s, 1280×720 H.264 + voiced AAC) | [`docs/sourceproof-demo-voiced.mp4`](docs/sourceproof-demo-voiced.mp4) (68.2 s · 1280×720 · H.264 · AAC stereo · 3.8 MB) · silent version: [`docs/sourceproof-demo.mp4`](docs/sourceproof-demo.mp4) |
 
 > **Source snapshot note.** The SEP-58 archive was produced from the source tree at commit `a7e4205` (contracts, `Cargo.lock`, CLI, web explorer). Commits after that only add deployment records, receipts, screenshots, this evidence README and a mobile CSS fix — no contract source or build input changed. `sourceproof verify` checks the archive hash and rebuilds the deployed Wasm byte-for-byte.
 

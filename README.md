@@ -2,6 +2,8 @@
 
 **Don't trust the badge. Rebuild it yourself.**
 
+**Live demo (Stellar testnet, Cloudflare Pages):** https://sourceproof-stellar.pages.dev/
+
 SourceProof verifies that a Soroban contract's on-chain Wasm was built **byte-for-byte** from the source it claims — and records that verdict in a public, on-chain **verification registry** on Stellar.
 
 It is an end-to-end implementation of the reproducible-build half of the Stellar toolchain that is still missing today:
@@ -35,6 +37,7 @@ Stellar **testnet** · deployer / admin / attestor `GC44HOYTRMJRAMK2I4IA7NIN3ZFE
 | Full evidence log (links, hashes, receipts, caveats) | [`docs/evidence.md`](docs/evidence.md) |
 | Source archive committed to by `source_sha256` | [`releases/sourceproof-v0.1.0-source.tar.gz`](releases/sourceproof-v0.1.0-source.tar.gz) — `cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a` |
 | Built Wasm with SEP-58 metadata | [`releases/verification-registry.wasm`](releases/verification-registry.wasm), [`releases/sample-counter.wasm`](releases/sample-counter.wasm) |
+| Web explorer (live) | https://sourceproof-stellar.pages.dev/ — Cloudflare Pages Free (Direct Upload) · live screenshot [`docs/screenshots/live-pages-home.png`](docs/screenshots/live-pages-home.png) |
 | Web explorer (static) | [`web/`](web) — `cd web && python3 -m http.server 8787`, or deploy the folder to any static host; screenshots in [`docs/screenshots/`](docs/screenshots) |
 
 > **Source snapshot note.** The SEP-58 archive was produced from the source tree at commit `a7e4205` (contracts, `Cargo.lock`, CLI, web explorer). Commits after that only add deployment records, receipts, screenshots, this evidence README and a mobile CSS fix — no contract source or build input changed. `sourceproof verify` checks the archive hash and rebuilds the deployed Wasm byte-for-byte.

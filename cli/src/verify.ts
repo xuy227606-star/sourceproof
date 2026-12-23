@@ -642,11 +642,28 @@ async function checkBuildAttestation(
         };
       }
     } else if (res.status === 404) {
-      receipt.build_attestation = {
-        repo: meta.source_repo ?? null,
-        status: "unavailable",
-        detail: `repository ${repo.owner}/${repo.repo} is not publicly reachable (HTTP 404)`,
-      };
+      // GitHub returns 404 from the attestations endpoint when the repository
+      // exists but has no attestation for this subject; tell the two apart.
+      let repoReachable = false;
+      try {
+        const rr = await fetch(`https://api.github.com/repos/${repo.owner}/${repo.repo}`, {
+          headers: { "User-Agent": "sourceproof-cli/0.1.0", Accept: "application/vnd.github+json" },
+        });
+        repoReachable = rr.status === 200;
+      } catch {
+        repoReachable = false;
+      }
+      receipt.build_attestation = repoReachable
+        ? {
+            repo: meta.source_repo ?? null,
+            status: "not_found",
+            detail: `repository ${repo.owner}/${repo.repo} is public, but no GitHub build attestation is published for sha256:${onchain.wasmHash} (attestations endpoint returned HTTP 404). SEP-55 is optional when a rebuild passes.`,
+          }
+        : {
+            repo: meta.source_repo ?? null,
+            status: "unavailable",
+            detail: `repository ${repo.owner}/${repo.repo} is not publicly reachable (HTTP 404)`,
+          };
     } else {
       restDetail = `GitHub REST HTTP ${res.status}`;
       receipt.build_attestation = { repo: meta.source_repo ?? null, status: "unavailable", detail: restDetail };

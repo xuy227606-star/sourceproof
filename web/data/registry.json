@@ -1,0 +1,20 @@
+{
+  "network": "testnet",
+  "rpc_url": "https://soroban-testnet.stellar.org",
+  "registry_id": "CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H",
+  "github": "https://github.com/xuy227606-star/sourceproof",
+  "explorer": "https://stellar.expert/explorer/testnet",
+  "source_archive": "releases/sourceproof-v0.1.0-source.tar.gz",
+  "contracts": [
+    {
+      "name": "Verification Registry",
+      "contract_id": "CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H",
+      "description": "SourceProof's on-chain registry of source-verification attestations. Self-attested: its own Wasm was rebuilt from the archived source in a clean directory and matched byte-for-byte (attestation #1)."
+    },
+    {
+      "name": "Sample Counter (showcase)",
+      "contract_id": "CCDCZFAMPOLZYIR3EIQRCLDBPNBQC2223VDWUZJN2ED3SY5MYWNRLNQF",
+      "description": "A tiny showcase contract (count / increment / reset / version) built through the full SEP-58 pipeline: source archive → metadata-embedded Wasm → deployed → rebuilt from source byte-for-byte (attestation #2)."
+    }
+  ]
+}

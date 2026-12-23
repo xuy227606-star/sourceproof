@@ -19,16 +19,25 @@ It is an end-to-end implementation of the reproducible-build half of the Stellar
 
 ## Live testnet evidence
 
+Stellar **testnet** · deployer / admin / attestor `GC44HOYTRMJRAMK2I4IA7NIN3ZFECEUX4NNMKMRKEGVBWOP6PO3FB3GR` (throwaway testnet key, never committed).
+
+| | Verification Registry | Sample Counter (showcase) |
+| --- | --- | --- |
+| Contract ID | `CCX5L44GRWJBFUUQ4UDGSVY7ETF3AIZZCTV7IEUAWHOP52TAP5P3XQ7H` | `CCDCZFAMPOLZYIR3EIQRCLDBPNBQC2223VDWUZJN2ED3SY5MYWNRLNQF` |
+| Wasm SHA-256 | `98723b87bd32887a75500887e4614c8386cdae1d779962b5985b96a9c6b44634` | `f50d4c3f2dfb9c197ac8cbb37630693ce68908bdd39f0439782f090e5a2ca816` |
+| Deploy tx | `c9b786faa0f63ad1d23da3863ab633f24e0b924d64293abcfa614ea2f1665eb5` | `9c4cfbd86ce93ea1f1d4f7615084cefbd94d434758609eddf58a7ee7000c6a09` |
+| On-chain attestation | **#1** (self-attestation) · tx `c7e7c7a15623741ed9283c8a20b686e8f9f19a51744f4c281f332501bcae34cc` | **#2** · tx `af8e1425d34ca0c7cf844a57cd5d26e9e578871c0e4bb7c37905e5382d20ac64` |
+| Receipt | [`reports/CCX5L44G….json`](reports) | [`reports/CCDCZFAM….json`](reports) |
+
 | What | Where |
 | --- | --- |
-| Verification registry contract | see [`deployments/testnet.json`](deployments/testnet.json) → `registry_id` |
-| Sample counter contract (showcase) | see [`deployments/testnet.json`](deployments/testnet.json) → `contracts["sample-counter"].contract_id` |
-| On-chain attestation receipts | [`reports/`](reports) (one JSON per contract, hash recorded on-chain) |
-| Source archive committed to by `source_sha256` | [`releases/sourceproof-v0.1.0-source.tar.gz`](releases/sourceproof-v0.1.0-source.tar.gz) |
+| Machine-readable deployment records | [`deployments/testnet.json`](deployments/testnet.json) |
+| Full evidence log (links, hashes, receipts, caveats) | [`docs/evidence.md`](docs/evidence.md) |
+| Source archive committed to by `source_sha256` | [`releases/sourceproof-v0.1.0-source.tar.gz`](releases/sourceproof-v0.1.0-source.tar.gz) — `cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a` |
 | Built Wasm with SEP-58 metadata | [`releases/verification-registry.wasm`](releases/verification-registry.wasm), [`releases/sample-counter.wasm`](releases/sample-counter.wasm) |
-| Web explorer (static) | [`web/`](web) — open locally with `python3 -m http.server` or deploy to any static host |
+| Web explorer (static) | [`web/`](web) — `cd web && python3 -m http.server 8787`, or deploy the folder to any static host; screenshots in [`docs/screenshots/`](docs/screenshots) |
 
-Deployment tx hashes, attestation tx hashes and contract IDs are recorded in [`deployments/testnet.json`](deployments/testnet.json) and [`docs/evidence.md`](docs/evidence.md).
+> **Source snapshot note.** The SEP-58 archive was produced from the source tree at commit `a7e4205` (contracts, `Cargo.lock`, CLI, web explorer). Commits after that only add deployment records, receipts, screenshots, this evidence README and a mobile CSS fix — no contract source or build input changed. `sourceproof verify` checks the archive hash and rebuilds the deployed Wasm byte-for-byte.
 
 ### Try it in one command
 
@@ -39,6 +48,16 @@ node cli/bin/sourceproof.mjs verify <CONTRACT_ID> --network testnet \
 ```
 
 That fetches the Wasm from Stellar testnet RPC, checks the source archive hash, rebuilds in a fresh temp dir and prints a ✅/❌ checklist plus a JSON receipt (`--json`). Exit code `0` = verified, `1` = failed, `2` = metadata missing.
+
+### Screenshots
+
+| Desktop — explorer home (live RPC) | Desktop — contract report |
+| --- | --- |
+| ![explorer home](docs/screenshots/desktop-home.png) | ![contract report](docs/screenshots/desktop-contract-sample.png) |
+
+| Mobile — home | Mobile — contract report | Snapshot fallback (RPC blocked) |
+| --- | --- | --- |
+| ![mobile home](docs/screenshots/mobile-home.png) | ![mobile contract](docs/screenshots/mobile-contract-sample.png) | ![fallback](docs/screenshots/desktop-home-snapshot-fallback.png) |
 
 ---
 

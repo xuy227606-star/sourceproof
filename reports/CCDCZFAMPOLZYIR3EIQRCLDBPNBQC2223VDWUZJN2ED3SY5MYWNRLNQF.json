@@ -1,0 +1,160 @@
+{
+  "schema": "sourceproof.receipt/v1",
+  "tool": "sourceproof",
+  "tool_version": "0.1.0",
+  "generated_at": "2026-12-23T15:23:19.963Z",
+  "network": "testnet",
+  "rpc_url": "https://soroban-testnet.stellar.org",
+  "contract_id": "CCDCZFAMPOLZYIR3EIQRCLDBPNBQC2223VDWUZJN2ED3SY5MYWNRLNQF",
+  "status": "verified",
+  "onchain_wasm_sha256": "f50d4c3f2dfb9c197ac8cbb37630693ce68908bdd39f0439782f090e5a2ca816",
+  "onchain_wasm_size": 1415,
+  "rebuilt_wasm_sha256": "f50d4c3f2dfb9c197ac8cbb37630693ce68908bdd39f0439782f090e5a2ca816",
+  "rebuilt_wasm_size": 1415,
+  "byte_identical": true,
+  "first_diff_offset": null,
+  "metadata": {
+    "entries": [
+      {
+        "key": "rsver",
+        "val": "1.100.1"
+      },
+      {
+        "key": "rssdkver",
+        "val": "30.1.0#1a4c2e0f4e8026575e3b810dc67b49386d3b8cc4"
+      },
+      {
+        "key": "cliver",
+        "val": "30.1.0#91ab0ef30cfe5c01264433970f496d54fac70b7a"
+      },
+      {
+        "key": "bldimg",
+        "val": "docker.io/stellar/stellar-cli:30.1.0@sha256:e52b73bd1ddd4509663ce0ce9f962801361076af62e6a474dab2f271f49c6ca5"
+      },
+      {
+        "key": "bldopt",
+        "val": "--package=sample-counter"
+      },
+      {
+        "key": "bldopt",
+        "val": "--locked"
+      },
+      {
+        "key": "source_uri",
+        "val": "https://raw.githubusercontent.com/xuy227606-star/sourceproof/main/releases/sourceproof-v0.1.0-source.tar.gz"
+      },
+      {
+        "key": "source_sha256",
+        "val": "cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a"
+      },
+      {
+        "key": "source_repo",
+        "val": "github:xuy227606-star/sourceproof"
+      }
+    ],
+    "bldopt": [
+      "--package=sample-counter",
+      "--locked"
+    ],
+    "bldarg": [],
+    "rsver": "1.100.1",
+    "rssdkver": "30.1.0#1a4c2e0f4e8026575e3b810dc67b49386d3b8cc4",
+    "cliver": "30.1.0#91ab0ef30cfe5c01264433970f496d54fac70b7a",
+    "bldimg": "docker.io/stellar/stellar-cli:30.1.0@sha256:e52b73bd1ddd4509663ce0ce9f962801361076af62e6a474dab2f271f49c6ca5",
+    "source_uri": "https://raw.githubusercontent.com/xuy227606-star/sourceproof/main/releases/sourceproof-v0.1.0-source.tar.gz",
+    "source_sha256": "cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a",
+    "source_repo": "github:xuy227606-star/sourceproof",
+    "warnings": []
+  },
+  "source": {
+    "uri": "releases/sourceproof-v0.1.0-source.tar.gz",
+    "archive_sha256": "cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a",
+    "expected_sha256": "cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a",
+    "hash_match": true,
+    "bytes": 79367
+  },
+  "rebuild": {
+    "method": "local-toolchain",
+    "command": [
+      "/workspace/local/bin/stellar",
+      "contract",
+      "build",
+      "--package=sample-counter",
+      "--locked",
+      "--meta",
+      "bldimg=docker.io/stellar/stellar-cli:30.1.0@sha256:e52b73bd1ddd4509663ce0ce9f962801361076af62e6a474dab2f271f49c6ca5",
+      "--meta",
+      "bldopt=--package=sample-counter",
+      "--meta",
+      "bldopt=--locked",
+      "--meta",
+      "source_uri=https://raw.githubusercontent.com/xuy227606-star/sourceproof/main/releases/sourceproof-v0.1.0-source.tar.gz",
+      "--meta",
+      "source_sha256=cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a",
+      "--meta",
+      "source_repo=github:xuy227606-star/sourceproof"
+    ],
+    "exit_code": 0,
+    "duration_ms": 170784,
+    "environment": {
+      "stellar_version": "stellar 30.1.0 (91ab0ef30cfe5c01264433970f496d54fac70b7a)",
+      "rustc_version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "expected_cliver": "30.1.0#91ab0ef30cfe5c01264433970f496d54fac70b7a",
+      "expected_rsver": "1.100.1",
+      "environment_match": true
+    },
+    "stdout_tail": "",
+    "stderr_tail": "ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=/workspace/tools/rust/cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.1.0 cargo rustc --locked --manifest-path=contracts/sample-counter/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release\n   Compiling proc-macro2 v1.0.107\n   Compiling unicode-ident v1.0.27\n   Compiling quote v1.0.47\n   Compiling syn v3.0.10\n   Compiling serde_core v1.0.230\n   Compiling zmij v1.0.23\n   Compiling serde v1.0.230\n   Compiling serde_derive v1.0.230\n   Compiling serde_json v1.0.157\n   Compiling memchr v2.8.4\n   Compiling itoa v1.0.19\n   Compiling syn v2.0.119\n   Compiling crate-git-revision v0.0.9\n   Compiling strsim v0.11.1\n   Compiling ident_case v1.0.1\n   Compiling version_check v0.9.5\n   Compiling generic-array v0.14.9\n   Compiling zeroize_derive v1.5.0\n   Compiling heapless v0.9.4\n   Compiling typenum v1.20.1\n   Compiling darling_core v0.24.1\n   Compiling stellar-strkey v1.0.0\n   Compiling autocfg v1.5.2\n   Compiling darling_macro v0.24.1\n   Compiling byteorder v1.5.1\n   Compiling schemars v0.8.22\n   Compiling hash32 v0.3.1\n   Compiling darling v0.24.1\n   Compiling crypto-common v0.1.6\n   Compiling block-buffer v0.10.4\n   Compiling zeroize v1.9.2\n   Compiling dyn-clone v1.0.20\n   Compiling stable_deref_trait v1.2.1\n   Compiling digest v0.10.7\n   Compiling serde_with_macros v3.25.0\n   Compiling stellar-xdr v30.0.0\n   Compiling data-encoding v2.11.1\n   Compiling cfg-if v1.0.5\n   Compiling cpufeatures v0.2.17\n   Compiling sha2 v0.10.9\n   Compiling serde_with v3.25.0\n   Compiling cfg_eval v0.1.2\n   Compiling hex v0.4.3\n   Compiling ethnum v1.5.3\n   Compiling escape-bytes v0.1.1\n   Compiling semver v1.0.28\n   Compiling num-traits v0.2.19\n   Compiling soroban-env-common v30.0.1\n   Compiling equivalent v1.0.3\n   Compiling hashbrown v0.17.2\n   Compiling either v1.19.0\n   Compiling thiserror v1.0.69\n   Compiling itertools v0.13.0\n   Compiling indexmap v2.15.0\n   Compiling thiserror-impl v1.0.69\n   Compiling wasmparser v0.116.1\n   Compiling soroban-env-macros v30.0.1\n   Compiling num-derive v0.4.2\n   Compiling prettyplease v0.2.37\n   Compiling fnv v1.0.7\n   Compiling darling_core v0.20.11\n   Compiling base64 v0.22.1\n   Compiling soroban-spec v30.1.0\n   Compiling darling_macro v0.20.11\n   Compiling soroban-meta v30.1.0\n   Compiling num-integer v0.1.47\n   Compiling rustc_version v0.4.1\n   Compiling static_assertions v1.1.0\n   Compiling soroban-sdk v30.1.0\n   Compiling num-bigint v0.4.8\n   Compiling soroban-spec-rust v30.1.0\n   Compiling darling v0.20.11\n   Compiling macro-string v0.1.4\n   Compiling heck v0.5.0\n   Compiling soroban-sdk-macros v30.1.0\n   Compiling bytes-lit v0.0.6\n   Compiling soroban-env-guest v30.0.1\n   Compiling visibility v0.1.1\n   Compiling sample-counter v0.1.0 (/workspace/.sourceproof-work/sourceproof-lPOnqn/extract/source/contracts/sample-counter)\n    Finished `release` profile [optimized] target(s) in 2m 50s\nℹ️  Build Summary:\n    Wasm File: target/wasm32v1-none/release/sample_counter.wasm (1415 bytes optimized (original size was 1500 bytes))\n    Wasm Hash: f50d4c3f2dfb9c197ac8cbb37630693ce68908bdd39f0439782f090e5a2ca816\n    Wasm Size: 1415 bytes optimized (original size was 1500 bytes)\n    Exported Functions: 4 found\n      • count\n      • increment\n      • reset\n      • version\n✅ Build Complete\n\n"
+  },
+  "build_attestation": {
+    "repo": "github:xuy227606-star/sourceproof",
+    "status": "unavailable",
+    "detail": "repository xuy227606-star/sourceproof is not publicly reachable (HTTP 404)"
+  },
+  "checks": [
+    {
+      "id": "wasm_fetch",
+      "title": "Fetch on-chain Wasm from Stellar RPC",
+      "status": "pass",
+      "detail": "sha256 f50d4c3f2dfb9c197ac8cbb37630693ce68908bdd39f0439782f090e5a2ca816 · 1415 bytes"
+    },
+    {
+      "id": "sep58_metadata",
+      "title": "Parse SEP-58 build metadata (contractmetav0)",
+      "status": "pass",
+      "detail": "9 entries · rsver 1.100.1 · cliver 30.1.0#91ab0ef30cfe5c01264433970f496d54fac70b7a"
+    },
+    {
+      "id": "source_hash",
+      "title": "Fetch source archive and verify SHA-256",
+      "status": "pass",
+      "detail": "sha256 cf399f98aa7165d7e8f5ea3a71d901d3a62c9a824b33de6363c7be6d13ad2e4a matches SEP-58 source_sha256 (79367 bytes)"
+    },
+    {
+      "id": "toolchain_environment",
+      "title": "Local toolchain matches recorded rsver / cliver",
+      "status": "pass",
+      "detail": "rustc 1.100.1 = rsver 1.100.1; stellar 30.1.0 = cliver 30.1.0"
+    },
+    {
+      "id": "rebuild",
+      "title": "Rebuild from source in a clean directory",
+      "status": "pass",
+      "detail": "local-toolchain · exit 0 · 170784 ms · sample_counter.wasm (1415 bytes)"
+    },
+    {
+      "id": "byte_compare",
+      "title": "Byte-for-byte comparison: rebuilt Wasm == on-chain Wasm",
+      "status": "pass",
+      "detail": "sha256 f50d4c3f2dfb9c197ac8cbb37630693ce68908bdd39f0439782f090e5a2ca816 identical (1415 bytes)"
+    },
+    {
+      "id": "build_attestation",
+      "title": "SEP-55 GitHub build attestation",
+      "status": "warn",
+      "detail": "repository xuy227606-star/sourceproof is not publicly reachable (HTTP 404)"
+    }
+  ],
+  "receipt_sha256": "f3b172c2f137afa19aba09936af77f5f713d49b54d565ee2e2722b1b173d957e",
+  "execution_command": "npx sourceproof verify CCDCZFAMPOLZYIR3EIQRCLDBPNBQC2223VDWUZJN2ED3SY5MYWNRLNQF --network testnet --source releases/sourceproof-v0.1.0-source.tar.gz"
+}
